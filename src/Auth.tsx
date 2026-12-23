@@ -37,7 +37,7 @@ export default function Auth({ client }: { client: SupabaseClient }) {
       const { data, error } = await client.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: window.location.origin },
+        options: { emailRedirectTo: window.location.origin + window.location.pathname },
       })
       if (error) setError(translate(error))
       else if (!data.session) {

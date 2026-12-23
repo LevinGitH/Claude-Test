@@ -17,3 +17,13 @@ Row Level Security sorgt in der Datenbank dafür, dass jeder nur die eigenen Tod
 - `npm run dev` – Entwicklungsserver auf http://localhost:5173
 - `npm run build` – Typprüfung und Produktions-Build nach `dist/`
 - `npm run preview` – Produktions-Build lokal ansehen
+
+## Veröffentlichen (GitHub Pages)
+
+Jeder Push auf `main` baut die App und veröffentlicht sie über `.github/workflows/deploy.yml`.
+
+- **Settings → Pages:** Source „GitHub Actions“
+- **Settings → Secrets and variables → Actions → Variables:** `VITE_SUPABASE_URL` und
+  `VITE_SUPABASE_PUBLISHABLE_KEY` (ohne Anführungszeichen)
+- **Supabase → Authentication → URL Configuration:** Pages-Adresse als Site URL,
+  `http://localhost:5173/` zusätzlich unter Redirect URLs
